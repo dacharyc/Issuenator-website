@@ -6,7 +6,7 @@ date: 2026-01-01
 
 ## Privacy Policy
 
-*Last updated: January 2026*
+*Last updated: December 2026*
 
 ## Overview
 
@@ -30,8 +30,10 @@ Issuenator is designed with privacy in mind. Your data stays on your device.
 **Issuenator does not collect any personal data.**
 
 - No analytics or tracking
-- No data sent to third-party services
+- No data sent to me, or to any server of mine: Issuenator has none
 - No accounts or registration required
+
+Issuenator connects to other services only as described under Network Connections below. If you turn on the optional Agent Server, an AI tool you choose can read your Issuenator data; see Agent Server below.
 
 ### Data Storage
 
@@ -39,15 +41,37 @@ All application data is stored locally on your Mac:
 
 - **Issue data**: Stored in a local SwiftData database
 - **GitHub API token**: Stored securely in the macOS Keychain
+- **Agent Server token**: If you turn on the Agent Server, stored securely in the macOS Keychain
+- **Agent activity**: A record of what connected AI tools did and asked to do, stored in the same local database
 - **Settings and preferences**: Stored locally in app storage
 
-### GitHub API
+### Network Connections
 
-Issuenator communicates only with GitHub's API to fetch issue data from repositories you've added. This requires a GitHub personal access token that you provide. The token is:
+Issuenator makes these connections to perform tasks in the app:
+
+**GitHub.** Issuenator communicates with GitHub's API to fetch issue data from repositories you've added. This requires a GitHub personal access token that you provide. The token is:
 
 - Stored securely in macOS Keychain
 - Used only to authenticate with GitHub's API
 - Never sent anywhere else
+
+**Images.** Avatars, and images in issue descriptions and comments, load from wherever they are hosted when you view them. That is usually GitHub. However, an issue *could* embed an image from any site, and fetching the image from that site would then give it your IP address, as it would if you opened the issue in a browser.
+
+**The App Store.** The free trial and the purchase go through Apple's App Store, and Apple processes any payment under its own privacy policy. Issuenator asks the App Store whether your Apple Account has the trial or the purchase. I don't receive your name, email address, or payment details.
+
+Links in the app, such as the documentation and support links in the Help menu, open in your browser.
+
+### Agent Server
+
+Issuenator includes an optional Agent Server that lets an AI tool on your Mac work with your Issuenator data. It is off by default. If you turn it on:
+
+- Issuenator listens for connections on your Mac only. The server is not reachable from your network or the internet.
+- Every request must carry a token that Issuenator generates and stores in your macOS Keychain.
+- An AI tool you register can read the data in Issuenator: your issues and their comments, your tags, filters, and repositories, and what you have and haven't viewed. If you also turn on "Allow agent writes", it can change that data. Changes that remove or hide something wait for your approval.
+- What an AI tool reads is in that tool's hands. It typically sends the data to its provider's servers, under that provider's privacy policy. Issuenator has no control over what happens to the data after that. Check your AI tool provider privacy policy for those details.
+- Some AI tools keep a copy of the Agent Server token in their own settings file when you register them.
+
+Issuenator records each connected tool's actions so you can review, accept, or revert them. That record stays on your Mac unless you choose to export it.
 
 ### Log Data
 
@@ -57,14 +81,15 @@ Issuenator also prints data to a log that you can access while the app is runnin
 
 ### Third-Party Services
 
-Issuenator does not integrate with any third-party analytics, advertising, or data collection services.
+Issuenator does not integrate with any third-party analytics, advertising, or data collection services. An AI tool you connect through the Agent Server is a third-party service you have chosen; see Agent Server above.
 
 ### Data Deletion
 
 To remove all Issuenator data:
 
 1. Delete the app from your Mac
-2. Remove the API token from Keychain Access (search for "Issuenator")
+2. Remove the tokens from Keychain Access (search for "Issuenator"): the GitHub API token and, if you turned on the Agent Server, its token
+3. If you registered an AI tool with the Agent Server, remove the `issuenator` MCP server from that tool, which may have kept a copy of the token
 
 ## Issuenator Website
 

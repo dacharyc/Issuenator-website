@@ -81,6 +81,8 @@ Enable the Agent Server to let your preferred agent use MCP tools to help you ma
 
 Agent Server is off by default, or read-only if you want to share your context with agents without letting them make changes. In write mode, destructive changes wait for your approval, and you can decide whether to apply or revert smaller changes that your agent makes.
 
+Issuenator works with any agent that speaks MCP, and gives you a ready-made registration command for the ones it has been tested with: Claude Code, Codex CLI, GitHub Copilot CLI, Antigravity, and Pi.
+
 ### Bulk Operations
 
 When you need to process many issues at once, bulk operations mode lets you work efficiently.
@@ -139,8 +141,9 @@ Issuenator is built specifically for Mac using Apple's SwiftUI framework, not a 
 
 ### No Subscription, No Account
 
-Unlike many developer tools, Issuenator is a one-time purchase with no recurring fees. You don't need to create an Issuenator account. Just add your GitHub token and start organizing.
+Issuenator is free to try for 30 days. After that, unlike many developer tools, it is a one-time purchase with no recurring fees. You don't need to create an Issuenator account. Just add your GitHub token and start organizing.
 
+- Try everything free for 30 days
 - Buy once, own forever
 - No account registration required
 - No usage limits or feature tiers

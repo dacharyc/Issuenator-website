@@ -17,7 +17,7 @@ Choose which dashboard opens when you launch Issuenator.
 
 Number of days without activity before an issue moves to the Inactive dashboard. Issues automatically return when they receive new activity.
 
-**Default:** 14 days
+**Default:** 30 days
 
 ### Archive Timing
 
@@ -57,8 +57,12 @@ Choose whether to enable the Agent Server, and if yes, what permissions it shoul
 - Check server status
 - Permit agent writes (otherwise agents can only read or trigger issue fetch)
 - Change approval timeout
+- Choose whether agents ask for your approval in their own client, or always wait for you in Agent Actions
 - Regenerate the authentication token
+- Choose your agent and copy the command that registers the server with it
 - Test the connection to the server
+
+You can open these settings directly from **Agents → Agent Server Settings**. See [Agent Server](../agent-server/) for details.
 
 ## Per-Repository Settings
 
@@ -88,7 +92,7 @@ See when your token expires (if expiration was set).
 
 ### Updating Your Token
 
-1. Go to Settings > API Key
+1. Choose **Issuenator → Manage API Key** (Cmd+K)
 2. Enter your new token
 3. Click Save
 
@@ -139,6 +143,12 @@ The new token is validated before saving. Your old token is replaced in Keychain
 | Ctrl+F | Create Filter |
 | Ctrl+M | Manage Filters |
 
+### Agents
+
+| Shortcut | Action |
+|----------|--------|
+| Cmd+Shift+A | Agent Actions |
+
 ### App
 
 | Shortcut | Action |
@@ -153,7 +163,7 @@ The new token is validated before saving. Your old token is replaced in Keychain
 Issuenator keeps a log of app activity during each session, which can be useful for troubleshooting or understanding what happened during a fetch.
 
 **Viewing Logs**
-- Press Cmd+L or choose Logs → View Logs
+- Press Cmd+L or choose Help → View Logs
 - Logs show fetch operations, errors, and app events
 - Logs are kept in memory only and cleared when you quit the app
 - You can export logs to a file for support requests
@@ -161,8 +171,8 @@ Issuenator keeps a log of app activity during each session, which can be useful 
 
 **Agent Actions**
 
-If the Agent Server is enabled, you can view a log of activities your agent has performed.
+If the Agent Server is enabled, you can review the activities your agent has performed and answer its requests.
 
-- Choose Logs → Agent Actions
+- Press Cmd+Shift+A or choose Agents → Agent Actions
 - Choose whether to Accept or Revert changes, or Approve or Deny proposed destructive actions
 - Export actions as a CSV if you need to keep a record for compliance

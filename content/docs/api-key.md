@@ -85,7 +85,7 @@ If you set an expiration date:
 
 - Issuenator shows the expiration date in Settings
 - Create a new token before expiration
-- Update the token in Settings > API Key
+- Update the token from **Issuenator → Manage API Key** (Cmd+K)
 
 ## Troubleshooting
 
@@ -94,6 +94,14 @@ If you set an expiration date:
 - Token may have expired
 - Token may have been revoked
 - Check [GitHub token settings](https://github.com/settings/tokens) for status
+
+### "Does not have permissions for this repository" When Adding a Repository
+
+Issuenator checks that your token can read a repository before it adds it, including the first one you add during setup. If you see this error:
+
+- Check the repository URL for typos
+- Fine-grained tokens: Add the repository to "Selected repositories", and check the Issues, Metadata, and Pull requests permissions
+- Classic tokens: Ensure `repo` scope is enabled
 
 ### Missing Private Repositories
 

@@ -11,9 +11,21 @@ Download Issuenator from the [Mac App Store](#).
 
 ## Requirements
 
-- macOS 14.0 (Sonoma) or later
+- macOS 26.0 (Tahoe) or later
 - A GitHub account
 - A GitHub personal access token
+
+## Free Trial and Purchase
+
+Issuenator is free to try for 30 days. After that, one purchase unlocks it for good. There is no subscription.
+
+1. The first time you open Issuenator, choose **Start Free Trial**. There is no charge.
+2. The 30 days start when you finish setup by adding your first repository.
+3. The sidebar shows how much of the trial is left, with an **Unlock** button beside it.
+
+You can buy at any point from **Issuenator → Unlock Issuenator**. If you bought Issuenator before, on this Mac or another one, use **Restore Purchase** on the same screen.
+
+When the trial ends, Issuenator locks until you unlock it. Nothing is deleted: your issues, tags, filters, and settings are all there when you unlock. While it is locked, Issuenator doesn't fetch from GitHub, and the Agent Server is stopped.
 
 ## Setting Up Your API Key
 
@@ -47,10 +59,12 @@ Issuenator uses the GitHub GraphQL API to fetch issues from your repositories. Y
 
 ### Adding the Token to Issuenator
 
-1. Open Issuenator
-2. You'll be prompted to enter your API key on first launch
-3. Paste your token and click Save
-4. The token is stored securely in your macOS Keychain
+1. Open Issuenator and start the free trial
+2. You'll be prompted to enter your API key
+3. Paste your token and click **Create User Profile**
+4. Issuenator checks the token with GitHub. Once GitHub accepts it, the token is stored securely in your macOS Keychain
+
+If GitHub rejects the token, you'll see an error and nothing is saved. Check that you copied the whole token and that it hasn't expired, then try again.
 
 ## Adding Your First Repository
 
@@ -61,7 +75,11 @@ Once your API key is configured:
 3. Optionally customize fetch frequency and archive settings
 4. Click **Add Repository**
 
-Issuenator will fetch all open issues from the repository. Depending on the repository size, this may take a moment.
+Issuenator checks that your token can read the repository before adding it. If you see a permissions error, check the URL, and check that your token has access to that repository. See [API Key Setup](../api-key/#troubleshooting) for details.
+
+Issuenator then fetches the repository's most recent open issues, up to 100. Depending on the repository size, this may take a moment.
+
+A welcome window opens once setup is done, with a short introduction to dashboards, filters and tags, and the Agent Server. You can open it again at any time from **Help → Welcome to Issuenator**.
 
 ## Adding More Repositories
 
@@ -87,7 +105,7 @@ Need to add several repos at once? Use bulk import:
    ```
 3. Click **Add Repositories**
 
-Colors are automatically assigned to each repository. Issuenator will validate each URL and fetch all open issues.
+Colors are automatically assigned to each repository. Issuenator will validate each URL and fetch each repository's most recent open issues.
 
 ## Next Steps
 

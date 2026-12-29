@@ -40,6 +40,19 @@ In the Issuenator UI, you can view pending destructive actions in **Agent Action
 
 If your agent harness supports it, Issuenator also uses an MCP protocol feature called elicitation to have the harness client ask for human approval when taking destructive actions. This shows up as a dialog in your terminal or GUI asking you to approve or deny the action the agent has proposed.
 
+How this looks depends on the agent:
+
+| Agent | Where it asks |
+|-------|---------------|
+| Claude Code | In the terminal |
+| Codex CLI | In the terminal |
+| GitHub Copilot CLI | In the terminal |
+| GitHub Copilot in VS Code | In the chat |
+| Antigravity | In a dialog that doesn't show what you're approving |
+| Pi | It doesn't ask. Requests wait in **Agent Actions** |
+
+If you'd rather review every request in Issuenator, turn off **Ask for approval in the agent's client** in the Agent Server settings. Every request then waits in **Agent Actions**. This is the better choice for Antigravity, whose dialog doesn't say what it's asking, and for agents you run unattended, which may answer a prompt themselves.
+
 Most destructive actions can be reverted, but a few of them can't, including:
 
 - Removing a repository from Issuenator; once a repository is removed, all of its watched issues and Issuenator history is also removed
@@ -75,7 +88,7 @@ In the **Filters** -> **Manage Filters** view, you can see a list of all filters
 There are two ways to access the **Agent Actions** UI where you can see details about all agent activity:
 
 1. Expand `More` in the app's main sidebar and select **Agent Actions**.
-2. Go to the **Logs** menu, and select **Agent Actions**.
+2. Go to the **Agents** menu, and select **Agent Actions** (Cmd+Shift+A).
 
 The Agent Actions UI provides three lists:
 
@@ -87,7 +100,7 @@ The Agent Actions UI provides three lists:
 
 To enable the Agent Server:
 
-1. Go to the **Issuenator** menu, select **Settings**, and go to the **Agent Server** tab.
+1. Go to the **Agents** menu and select **Agent Server Settings**. You can also open **Settings** from the **Issuenator** menu and select **Agent Server** in the sidebar.
 2. Optional: you can change the proposed port, if the default port is busy on your machine.
 2. Toggle the "Enable agent server" to on.
 3. Optional: toggle "Allow agent writes" to let an agent perform actions on your behalf. Without this toggle enabled, the agent can still list issues and get incoming details through read-only Issuenator tools, but cannot make any changes to your local data.
@@ -104,36 +117,74 @@ Whenever you close the Issuenator app, the MCP tools disconnect and you may need
 
 When you enable the Agent Server, the Issuenator app writes the authentication token to your macOS Keychain.
 
-You can use the supplied command to register the Issuenator Agent Server with Claude Code, or use your own agent's MCP registration process to register with a different agent.
+Issuenator supplies a registration command for each agent it has been tested with:
 
-#### Install with Claude Code
+- Claude Code
+- Codex CLI
+- GitHub Copilot CLI (GitHub Copilot in VS Code uses the same registration)
+- Antigravity
+- Pi
+
+To get the command for your agent:
+
+1. Go to the **Agents** menu and select **Agent Server Settings**.
+2. Under **Register an Agent**, choose your agent from the **Agent** menu.
+3. Press the copy button beside the command.
+4. Paste the command into your terminal and run it.
+
+The command already has the port your Agent Server is running on. It doesn't contain the token: it reads the token from your Keychain when it runs, so macOS may ask once to allow that.
 
 Run register commands from your terminal, not a running agent session. Pasting the command risks your agent deciding to run it, which can write the authentication token into the agent session and send it to your agent provider's API. This exposes your authentication token; if you paste it into your agent session, you should use the `Regenerate Token` button to rotate the token.
 
-After you register the server, use your preferred harness to connect to the MCP tools. In Claude Code, type `/mcp` into a Claude Code session and select `issuenator` from the MCP servers listed there.
+To use an agent that isn't in the list, follow that agent's own MCP setup. It needs two things: the URL `http://127.0.0.1:<PORT>/mcp`, and an `Authorization: Bearer` header carrying the token.
 
-##### Install globally
+The commands below are the same ones Settings gives you, shown here for reference. Replace `<PORT>` with the port where your Agent Server is running.
 
-If you want the Issuenator MCP tools to be available in a Claude Code session you start from anywhere on your filesystem, install the MCP at the user level.
-
-Paste the following command. Replace the `<PORT>` in the command below with the port where your Agent Server is running:
-
-```bash
-claude mcp add --transport http issuenator http://127.0.0.1:<PORT>/mcp --header "Authorization: Bearer $(security find-generic-password -s Issuenator-agent-token -a mcp -w)" --scope user
-```
-
-The `--scope user` flag makes it available globally.
-
-##### Install in a project
-
-If you only want to use the Issuenator MCP tools when you're in a specific project:
-
-1. Use `cd` to enter the project directory in your terminal.
-2. Paste the following command. Replace the `<PORT>` in the command below with the port where your Agent Server is running:
+#### Claude Code
 
 ```bash
 claude mcp add --transport http issuenator http://127.0.0.1:<PORT>/mcp --header "Authorization: Bearer $(security find-generic-password -s Issuenator-agent-token -a mcp -w)"
 ```
+
+Claude Code registers the server for the project you run the command in. Use `cd` to enter the project directory first, and run the command again in each project where you want the tools.
+
+If you want the Issuenator MCP tools to be available in a Claude Code session you start from anywhere on your filesystem, add `--scope user` to the end of the command.
+
+After you register the server, type `/mcp` into a Claude Code session and select `issuenator` from the MCP servers listed there.
+
+#### Codex CLI
+
+```bash
+export ISSUENATOR_TOKEN="$(security find-generic-password -s Issuenator-agent-token -a mcp -w)"
+codex mcp add issuenator --url http://127.0.0.1:<PORT>/mcp --bearer-token-env-var ISSUENATOR_TOKEN
+```
+
+Codex doesn't store the token. It reads it from the `ISSUENATOR_TOKEN` variable each time it starts, so start Codex from the same terminal window. In a new window, run the first line again, or add that line to your shell profile.
+
+#### GitHub Copilot CLI
+
+```bash
+copilot mcp add --transport http issuenator http://127.0.0.1:<PORT>/mcp --header "Authorization: Bearer $(security find-generic-password -s Issuenator-agent-token -a mcp -w)"
+```
+
+GitHub Copilot in VS Code reads the same registration, so this covers both.
+
+#### Antigravity
+
+```bash
+agy mcp add --header "Authorization: Bearer $(security find-generic-password -s Issuenator-agent-token -a mcp -w)" issuenator http://127.0.0.1:<PORT>/mcp
+```
+
+Sign in first with `agy login`. Antigravity's approval dialog doesn't show what it's asking you to approve, so consider turning off **Ask for approval in the agent's client** and answering in **Agent Actions** instead.
+
+#### Pi
+
+```bash
+export ISSUENATOR_TOKEN="$(security find-generic-password -s Issuenator-agent-token -a mcp -w)"
+pi mcp add issuenator --url http://127.0.0.1:<PORT>/mcp --bearer-token-env-var ISSUENATOR_TOKEN --exposure direct
+```
+
+Like Codex, Pi reads the token from the `ISSUENATOR_TOKEN` variable each time it starts, so start it from the same terminal window, or add the first line to your shell profile. Pi never asks for approval itself: requests that need it wait in **Agent Actions**.
 
 ### Reconnect after closing the app
 
@@ -147,8 +198,9 @@ If you have pasted your agent server token into your agent's running session, or
 
 To rotate an Issuenator Agent Server token:
 
-1. Go to the **Issuenator** menu, select **Settings**, and go to the **Agent Server** tab.
+1. Go to the **Agents** menu and select **Agent Server Settings**.
 2. Press the `Regenerate Token` button.
-3. Remove the MCP server from your preferred harness. In Claude Code, the command is `claude mcp remove issuenator`
-4. Add the MCP server again using the supplied command. For example, `claude mcp add` with the full string provided above.
-5. Reconnect the MCP tools from your running agent session. In Claude Code, type `/mcp` into the Claude session and select `issuenator` from the MCP servers listed there.
+3. Register each agent again, because every registration made with the old token stops working:
+   - Claude Code, GitHub Copilot CLI, and Antigravity keep a copy of the token. Remove the MCP server from the agent (in Claude Code, `claude mcp remove issuenator`), then add it again with the command from Settings.
+   - Codex CLI and Pi read the token from `ISSUENATOR_TOKEN`. Run the `export` line again, and restart the agent from that terminal window.
+4. Reconnect the MCP tools from your running agent session. In Claude Code, type `/mcp` into the Claude session and select `issuenator` from the MCP servers listed there.
