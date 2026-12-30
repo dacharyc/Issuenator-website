@@ -90,6 +90,8 @@ There are two ways to access the **Agent Actions** UI where you can see details 
 1. Expand `More` in the app's main sidebar and select **Agent Actions**.
 2. Go to the **Agents** menu, and select **Agent Actions** (Cmd+Shift+A).
 
+{{< screenshot name="agent-actions" alt="The Agent Actions window. At the top, under Waiting for your approval, an agent's request to archive two issues has Decline and Approve buttons. Below, under Awaiting your review, three changes the agent made each have Accept and Revert buttons." caption="Agent Actions, with a request waiting for approval above the changes awaiting review." >}}
+
 The Agent Actions UI provides three lists:
 
 - Pending destructive actions that are waiting your approval

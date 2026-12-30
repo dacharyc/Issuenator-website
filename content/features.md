@@ -22,6 +22,8 @@ Issuenator organizes your issues into purpose-built dashboards:
 - **Archived** - Closed issues kept for reference
 - **Per-Repository** - Filter any dashboard to a single repo, or view a dedicated repo-specific dashboard
 
+{{< screenshot name="inbox" alt="The Inbox dashboard, with nine issues from three repositories as cards. Each card has a colored bar for its repository, its labels and tags, and when it was last updated. The selected issue is open beside the list." caption="The Inbox: new issues from every repository you watch, in one list." >}}
+
 ### Visual Scanning
 
 Designed for quick triage, not endless reading:
@@ -68,6 +70,8 @@ Set up rules to categorize incoming issues:
 - Combine multiple conditions with Any/All/None logic
 - Rules apply automatically when issues are fetched
 
+{{< screenshot name="filtered" alt="The Inbox narrowed with two filter chips, one for the claude-code repository and one for the documentation label, leaving two matching issues." caption="Narrow any dashboard by repository, label, tag, or state." >}}
+
 ### Bring your favorite agent
 
 Share your issue context with your favorite agent. You can have your agent read GitHub, but it doesn't know what you care about. That info lives in Issuenator; your applied local-only tags, what you've chosen to ignore, and what you've already seen.
@@ -82,6 +86,8 @@ Enable the Agent Server to let your preferred agent use MCP tools to help you ma
 Agent Server is off by default, or read-only if you want to share your context with agents without letting them make changes. In write mode, destructive changes wait for your approval, and you can decide whether to apply or revert smaller changes that your agent makes.
 
 Issuenator works with any agent that speaks MCP, and gives you a ready-made registration command for the ones it has been tested with: Claude Code, Codex CLI, GitHub Copilot CLI, Antigravity, and Pi.
+
+{{< screenshot name="agent-actions" alt="The Agent Actions window in front of the main window. At the top, an agent's request to archive two issues waits with Decline and Approve buttons. Below it, three changes the agent already made each have Accept and Revert buttons." caption="Agent Actions: approve what an agent asks for, and accept or revert what it did." >}}
 
 ### Bulk Operations
 
@@ -100,6 +106,8 @@ When you need to process many issues at once, bulk operations mode lets you work
 - Watch all issues from a new contributor
 
 Bulk operations respect dashboard context. You'll only see actions that make sense for the current view.
+
+{{< screenshot name="bulk" alt="Bulk mode in the Inbox. Four issues are checked, and a bar above the list reads 4 issues selected, with buttons to watch, ignore, flag, archive, or tag them all." caption="Bulk mode: select several issues and act on them together." >}}
 
 ### Smart Lifecycle Management
 
@@ -127,6 +135,8 @@ Customize behavior for each repo:
 - Override archive and inactive thresholds
 - Adjust fetch frequency
 - Configure label display priority
+
+{{< screenshot name="repository" alt="The view for one repository, claude-code, selected in the sidebar under All Repositories, listing only that repository's issues." caption="Each repository has a view of its own in the sidebar." >}}
 
 ### Native macOS Experience
 

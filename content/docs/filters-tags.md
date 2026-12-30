@@ -34,6 +34,12 @@ Tags are your personal organization system. Unlike GitHub labels, tags:
 
 The **Tagged** dashboard shows all tagged issues across repositories. Use the filter to view specific tags.
 
+### Tags on Issue Cards
+
+An issue card shows up to three of an issue's tags, with a "+N" indicator for the rest. The issue detail view always shows all of them.
+
+To show more or fewer tags on cards, change **Tags to show** in Settings. See [Display Options](../settings/#display-options) for details.
+
 ### Agent Tag Activity
 
 If you have the Agent Server enabled:

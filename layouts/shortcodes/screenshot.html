@@ -1,0 +1,2 @@
+{{- /* An app screenshot in a content page: {{< screenshot name="inbox" alt="..." caption="..." >}} */ -}}
+{{ partial "screenshot.html" (dict "name" (.Get "name") "alt" (.Get "alt") "caption" (.Get "caption")) }}

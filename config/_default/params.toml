@@ -1,9 +1,9 @@
 # Congo Theme Parameters
 # Documentation: https://jpanther.github.io/congo/docs/configuration/
 
-# Color scheme - using "congo" which provides a nice teal/green accent
-# Options: congo, avocado, cherry, fire, ocean, sapphire, slate, etc.
-colorScheme = "congo"
+# Color scheme - our own, from the app icon's colors: assets/css/schemes/issuenator.css
+# The theme's stock options are congo, avocado, cherry, fire, ocean, sapphire, slate
+colorScheme = "issuenator"
 
 # Default appearance - auto respects system preference
 defaultAppearance = "auto"

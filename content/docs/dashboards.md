@@ -21,6 +21,8 @@ Triage issues from your Inbox by:
 - **Ignoring** them to dismiss from your attention
 - Leaving them to **auto-archive** when closed
 
+{{< screenshot name="inbox" alt="The Inbox dashboard, with nine issues from three repositories as cards. The sidebar on the left lists the dashboards: Inbox, Watching, My Issues, Assigned, All Repositories, and More." caption="The Inbox, with the other dashboards in the sidebar." >}}
+
 ### Assigned
 
 Issues assigned to you across all repositories. This dashboard is hidden when empty.
@@ -56,6 +58,8 @@ Closed issues that have passed the archive retention window. Kept for reference 
 ## Repository Views
 
 Expand the **Repositories** section in the sidebar to see per-repository views. Each shows a badge count of issues with updates.
+
+Repositories are listed in name order until you arrange them. To set your own order, open **Repositories → Manage Repositories** (Cmd+Ctrl+M) and drag the rows. The sidebar and the repository filter follow the order you set, and a repository you add later goes to the end.
 
 ## Sorting and Filtering
 

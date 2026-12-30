@@ -11,7 +11,7 @@ Access Settings via **Cmd+,** or from the application menu.
 
 ### Default Dashboard
 
-Choose which dashboard opens when you launch Issuenator.
+Choose which dashboard opens when you launch Issuenator: Inbox, Watching, My Issues, or Assigned. A change takes effect the next time you open the app.
 
 ### Inactive Threshold
 
@@ -44,9 +44,15 @@ How often Issuenator automatically fetches new issues from GitHub.
 
 ### Display Options
 
-- Show/hide specific dashboards in the sidebar
-- Configure issue card information density
-- Label display preferences
+- **Labels to show** and **Tags to show**: the most labels and tags an issue card shows before the rest are folded into a "+N" indicator. Both default to 3.
+- **Collapse viewed comments**: when on (the default), comments you've already seen start collapsed in the issue detail view, so you land on what's new. You can still expand them for the issue you're reading.
+
+### Accessibility
+
+- **Show text for issue state**: writes "Open" or "Closed" beside the state icon on each issue card.
+- **Show text for PR state**: writes "Open", "Merged", or "Closed" beside the state icon of a linked pull request in the issue detail view.
+
+Both are off by default. Turn them on if the icons or their colors are hard to tell apart.
 
 ### Agent Server
 
@@ -83,6 +89,10 @@ Set a custom inactive threshold for this repository.
 ### Fetch Frequency Override
 
 Fetch this repository more or less frequently than the global default.
+
+### Labels
+
+Mark a label as **Priority** to always show it first on issue cards, or **Hidden** to keep it off the cards. You can also set these from the context menu on any label.
 
 ## API Key Management
 

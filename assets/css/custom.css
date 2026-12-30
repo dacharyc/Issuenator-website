@@ -1,3 +1,110 @@
+/* Display typeface: Monaspace Krypton, from GitHub Next, under the SIL Open Font License 1.1.
+   The font files are served unmodified, with the license beside them in
+   static/fonts/monaspace/LICENSE.txt. The site title and the two top heading levels only:
+   on smaller headings it was too busy, and paragraphs stay in the system font. */
+@font-face {
+  font-family: "Monaspace Krypton";
+  src: url("/fonts/monaspace/MonaspaceKrypton-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Monaspace Krypton";
+  src: url("/fonts/monaspace/MonaspaceKrypton-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1,
+h2,
+header a[rel="me"] {
+  font-family: "Monaspace Krypton", ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: -0.02em;
+}
+
+/* Monaspace Argon, the humanist face of the same family, for the small touches: navigation,
+   buttons, small headings, and code. Same license and license file as Krypton above.
+   Paragraphs, the home page's lead paragraph included, stay in the system font. */
+@font-face {
+  font-family: "Monaspace Argon";
+  src: url("/fonts/monaspace/MonaspaceArgon-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Monaspace Argon";
+  src: url("/fonts/monaspace/MonaspaceArgon-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+header nav a,
+h3,
+h4,
+.site-button,
+.contact-form button,
+code,
+kbd,
+pre,
+samp {
+  font-family: "Monaspace Argon", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* The buttons ask for weight 500, which the two files do not have */
+.site-button,
+.contact-form button {
+  font-weight: 600 !important;
+}
+/* App screenshots (layouts/partials/screenshot.html): the light or the dark capture, to match
+   the site's appearance. The radius is the Mac window's own corner at any width (about 58
+   of the capture's 2880 by 1800 pixels), so the black behind each corner of a capture is cut
+   away. */
+.app-screenshot {
+  margin: 2rem 0;
+}
+
+.app-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 2% / 3.2%;
+  border: 1px solid rgb(var(--color-neutral-300));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.dark .app-screenshot img {
+  border-color: rgb(var(--color-neutral-700));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.app-screenshot a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.app-screenshot a.app-screenshot-dark,
+.dark .app-screenshot a.app-screenshot-light {
+  display: none;
+}
+
+.dark .app-screenshot a.app-screenshot-dark {
+  display: block;
+}
+
+.app-screenshot figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: rgb(var(--color-neutral-500));
+}
+
 /* Contact Form Styles */
 .contact-form {
   max-width: 32rem;

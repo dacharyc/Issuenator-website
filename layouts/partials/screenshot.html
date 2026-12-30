@@ -1,0 +1,18 @@
+{{- /*
+  One app screenshot, in the visitor's appearance. Takes a dict: name (the file's stem in
+  static/images/screenshots, which holds <name>-light.webp and <name>-dark.webp), alt, and an
+  optional caption. The two images swap with the site's light and dark mode in custom.css. Both
+  load lazily, so the hidden one is not downloaded. Each is a link to the image itself, because
+  a whole window shown in a text column is too small to read. Every screenshot is 1800 by 1125.
+*/ -}}
+<figure class="app-screenshot">
+  <a class="app-screenshot-light" href="/images/screenshots/{{ .name }}-light.webp" title="Open the full-size image">
+    <img src="/images/screenshots/{{ .name }}-light.webp" alt="{{ .alt }}" width="1800" height="1125" loading="lazy" decoding="async">
+  </a>
+  <a class="app-screenshot-dark" href="/images/screenshots/{{ .name }}-dark.webp" title="Open the full-size image">
+    <img src="/images/screenshots/{{ .name }}-dark.webp" alt="{{ .alt }}" width="1800" height="1125" loading="lazy" decoding="async">
+  </a>
+  {{- with .caption }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>
