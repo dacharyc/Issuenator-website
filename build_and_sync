@@ -1,4 +1,9 @@
 #!/bin/sh
 
-hugo --minify
+set -e
+cd "$(dirname "$0")"
+
+# --cleanDestinationDir removes pages from public/ that the site no longer builds.
+# Without it, rsync re-uploads them forever.
+hugo --minify --cleanDestinationDir
 rsync -avz public/ issuenator.app:issuenator.app/

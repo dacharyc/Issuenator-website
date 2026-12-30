@@ -1,0 +1,91 @@
+#!/bin/sh
+#
+# Runs afdocs against this site. Safe to run manually; wire it into CI to
+# catch an agent-friendliness regression before it deploys.
+#
+#   ./check_agent_friendly          # build a local hugo server and check it
+#   ./check_agent_friendly --live   # check the deployed site (baseURL)
+#
+# Extra flags are passed through to afdocs, e.g.:
+#   ./check_agent_friendly --verbose
+#   ./check_agent_friendly --live --format scorecard
+#
+# Why two targets: a local run tells you whether the content you just wrote is
+# agent-friendly, before it is deployed anywhere. A live run additionally
+# covers what only the real server can answer. Neither replaces the other.
+#
+# content-negotiation is skipped locally because serving markdown for an
+# Accept: text/markdown request is an Apache rewrite in static/.htaccess.
+# hugo server knows nothing about it, so it fails locally on every site that
+# passes in production. The --live run is what covers it.
+#
+# Port 1717 is deliberate. afdocs fetches with Node's fetch, which refuses the
+# WHATWG blocked-port list before a request leaves the process, so a dev server
+# on 1719 or 1720 (H.323) looks dead to afdocs while curl works fine.
+
+set -e
+
+SITE_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$SITE_DIR" || exit 1
+
+PORT="${PORT:-1717}"
+
+if command -v afdocs >/dev/null 2>&1; then
+  AFDOCS="afdocs"
+elif command -v npx >/dev/null 2>&1; then
+  AFDOCS="npx --yes afdocs"
+else
+  echo "afdocs not found on PATH. Install with: npm install -g afdocs" >&2
+  exit 1
+fi
+
+if ! command -v hugo >/dev/null 2>&1; then
+  echo "hugo not found on PATH." >&2
+  exit 1
+fi
+
+# --live: check the deployed site at the configured baseURL.
+if [ "$1" = "--live" ]; then
+  shift
+  BASE_URL=$(hugo config | sed -n "s/^baseurl = '\(.*\)'$/\1/p")
+  if [ -z "$BASE_URL" ]; then
+    echo "Could not read baseURL from hugo config." >&2
+    exit 1
+  fi
+  echo "Checking the deployed site at $BASE_URL"
+  exec $AFDOCS check "$BASE_URL" "$@"
+fi
+
+# Local: serve the site and check it, skipping what only Apache can answer.
+hugo server -p "$PORT" --disableLiveReload >/tmp/hugo-check-$$.log 2>&1 &
+SERVER_PID=$!
+
+cleanup() {
+  kill "$SERVER_PID" 2>/dev/null || true
+  wait "$SERVER_PID" 2>/dev/null || true
+  rm -f "/tmp/hugo-check-$$.log"
+}
+trap cleanup EXIT INT TERM
+
+i=0
+while [ "$i" -lt 60 ]; do
+  if curl -sf -o /dev/null "http://localhost:$PORT/"; then
+    break
+  fi
+  if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+    echo "hugo server exited before it was ready:" >&2
+    cat "/tmp/hugo-check-$$.log" >&2
+    exit 1
+  fi
+  i=$((i + 1))
+  sleep 1
+done
+
+if [ "$i" -ge 60 ]; then
+  echo "hugo server did not come up on port $PORT within 60s:" >&2
+  cat "/tmp/hugo-check-$$.log" >&2
+  exit 1
+fi
+
+echo "Checking the local site at http://localhost:$PORT"
+$AFDOCS check "http://localhost:$PORT" --skip-checks content-negotiation "$@"

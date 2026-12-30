@@ -2,13 +2,17 @@
 # Theme: Congo (https://jpanther.github.io/congo/)
 
 baseURL = "https://issuenator.app/"
-languageCode = "en"
+locale = "en"
 title = "Issuenator"
 defaultContentLanguage = "en"
 
 enableRobotsTXT = true
 paginate = 10
 summaryLength = 30
+
+# No content is tagged, so the tag pages would be empty. Disabling them also means
+# there are no pages that would need markdown counterparts.
+disableKinds = ["taxonomy", "term"]
 
 # Theme module
 [module]
@@ -23,13 +27,28 @@ summaryLength = 30
     [markup.goldmark.renderer]
       unsafe = true
 
-# Taxonomies
-[taxonomies]
-  tag = "tags"
+# --- Agent-friendly output formats ---
+# Markdown: every page gets an index.md sibling (layouts/single.md, section.md, index.md).
+# LLMS: the homepage also emits /llms.txt, an agent discovery index (layouts/index.llms.txt).
+[mediaTypes."text/markdown"]
+  suffixes = ["md"]
 
-# Outputs for search functionality
+[outputFormats.Markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+
+# JSON on the homepage is the search index. Listing a kind here replaces Hugo's
+# defaults for it, so RSS is named explicitly.
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "Markdown", "LLMS"]
+  page = ["HTML", "Markdown"]
+  section = ["HTML", "RSS", "Markdown"]
 
 # Sitemap
 [sitemap]

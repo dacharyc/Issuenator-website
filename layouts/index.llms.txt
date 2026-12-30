@@ -1,0 +1,10 @@
+# {{ .Site.Title }}
+
+> {{ .Description | default .Site.Title }}
+
+## Pages
+
+- [Home]({{ .Permalink }}index.md){{ with .Description }}: {{ . }}{{ end }}
+{{- range sort (where .Site.Pages "Kind" "in" (slice "section" "page")) "Permalink" }}
+- [{{ .Title }}]({{ .Permalink }}index.md){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
